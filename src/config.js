@@ -12,9 +12,9 @@ export const weddingConfig = {
   brideName: 'Happy',
 
   // Primary Wedding Date & Time (ISO 8601 format with timezone offset)
-  // Example: '2027-02-09T19:00:00+05:30' (IST)
-  weddingDate: '2027-02-09T19:00:00+05:30',
-  eventTime: '7:00 PM Onwards',
+  // Example: '2027-02-09T11:00:00+05:30' (IST)
+  weddingDate: '2027-02-09T11:00:00+05:30',
+  eventTime: '11:00 AM Onwards',
 
   // Main Venue Details
   venueName: 'Davad, Gujarat 383225',
@@ -24,7 +24,7 @@ export const weddingConfig = {
   longitude: 72.8541,
 
   // Host Family Names
-  familyNamesGroom: 'Raxaben Hareshbhai Patel',
+  familyNamesGroom: 'Rakshaben Hareshkumar Patel',
   familyNamesBride: 'Hinaben Chandrakant Patel',
 
   // WhatsApp RSVP Number (country code + number, NO "+" or spaces)
@@ -84,21 +84,33 @@ export const weddingConfig = {
   // Wedding Events Timeline
   events: [
     {
-      name: 'Mehendi',
-      date: '07 February 2027',
-      time: '11:00 AM Onwards',
+      name: 'Haldi',
+      date: '08 February 2027, Monday',
+      time: '2:00 PM Onwards',
       venue: 'Davad, Gujarat 383225',
     },
     {
-      name: 'Haldi & Sangeet',
-      date: '08 February 2027',
-      time: '10:00 AM Onwards',
-      venue: 'Davad, Gujarat 383225',
-    },
-    {
-      name: 'Baraat & Shubh Vivah',
-      date: '09 February 2027',
+      name: 'Sangeet',
+      date: '08 February 2027, Monday',
       time: '7:00 PM Onwards',
+      venue: 'Davad, Gujarat 383225',
+    },
+    {
+      name: 'Baarat',
+      date: '09 February 2027, Tuesday',
+      time: '9:00 AM',
+      venue: 'From Davad to Aroda',
+    },
+    {
+      name: 'Shaadi',
+      date: '09 February 2027, Tuesday',
+      time: '11:00 AM Onwards',
+      venue: 'Aroda, Gujarat 383110',
+    },
+    {
+      name: 'Reception',
+      date: '10 February 2027, Wednesday',
+      time: '6:00 PM Onwards',
       venue: 'Davad, Gujarat 383225',
     },
   ],
