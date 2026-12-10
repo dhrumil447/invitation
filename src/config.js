@@ -17,15 +17,15 @@ export const weddingConfig = {
   eventTime: '7:00 PM Onwards',
 
   // Main Venue Details
-  venueName: '<VENUE NAME, edit me>',
+  venueName: 'Davad, Gujarat 383225',
   venueAddress: 'Davad, Gujarat 383225',
   mapsLink: 'https://maps.app.goo.gl/ZoikjPFbSh2fCZJr5',
   latitude: 23.725,
   longitude: 72.8541,
 
   // Host Family Names
-  familyNamesGroom: 'Hinaben Chandrakant Patel',
-  familyNamesBride: 'Raxaben Hareshbhai Patel',
+  familyNamesGroom: 'Raxaben Hareshbhai Patel',
+  familyNamesBride: 'Hinaben Chandrakant Patel',
 
   // WhatsApp RSVP Number (country code + number, NO "+" or spaces)
   // Example: '919876543210' for +91 98765 43210
