@@ -44,11 +44,13 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <audio
         ref={audioRef}
-        src="/music.wav"
         loop
         preload="none"
         onError={() => setAudioError(true)}
-      />
+      >
+        <source src="/music.mp3" type="audio/mpeg" />
+        <source src="/music.wav" type="audio/wav" />
+      </audio>
 
       <Navbar
         isPlaying={isPlaying}
