@@ -62,24 +62,23 @@ export default function Hero() {
         <span className="h-px w-8 bg-gold/40" />
       </motion.div>
 
-      {/* Together with their families (word-by-word stagger) */}
-      <StaggerWords
-        text="Together with their families"
-        baseDelay={0.15}
-        className="font-serif italic text-base text-gold-pale/85 mb-3"
-      />
-
-      {/* Family names */}
+      {/* Host Family (Groom's Side - Meet's Family) */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.4, ease: EASE_CINEMATIC }}
-        className="text-xs text-gold-pale/75 leading-relaxed space-y-1 mb-6 px-2"
+        transition={{ duration: 0.65, delay: 0.15, ease: EASE_CINEMATIC }}
+        className="mb-3 px-2"
       >
-        <p>{weddingConfig.familyNamesGroom}</p>
-        <p className="text-gold/60 text-[10px] uppercase tracking-widest">&amp;</p>
-        <p>{weddingConfig.familyNamesBride}</p>
+        <p className="font-serif text-base sm:text-lg font-semibold text-gold-light tracking-wide">
+          {weddingConfig.familyNamesGroom}
+        </p>
       </motion.div>
+
+      <StaggerWords
+        text="Cordially invite you to the wedding celebration of their beloved son"
+        baseDelay={0.25}
+        className="font-serif italic text-sm sm:text-base text-gold-pale/85 max-w-xs mx-auto mb-5"
+      />
 
       {/* Couple Names: Handwriting mask reveal + 4s gold shimmer */}
       <div className="my-4">
@@ -128,6 +127,15 @@ export default function Hero() {
         >
           {weddingConfig.brideName}
         </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, delay: 1.1, ease: EASE_CINEMATIC }}
+          className="font-serif italic text-xs text-gold-pale/75 mt-1"
+        >
+          (D/o {weddingConfig.familyNamesBride})
+        </motion.p>
       </div>
 
       {/* Date numbers (09 . 02 . 2027) flip/pop with spring */}
@@ -171,11 +179,11 @@ export default function Hero() {
         />
       </div>
 
-      {/* Invitation Request Text (staggered words) */}
+      {/* Blessings Request Text (staggered words) */}
       <StaggerWords
-        text="Request the pleasure of your company at the wedding celebration of their beloved children"
+        text="We request the pleasure of your gracious presence and blessings on this auspicious occasion"
         baseDelay={1.2}
-        className="font-serif text-[17px] leading-relaxed text-gold-pale/90 max-w-xs mx-auto mb-8"
+        className="font-serif text-[16px] leading-relaxed text-gold-pale/90 max-w-xs mx-auto mb-8"
       />
 
       {/* Save the Date Calendar Card: Flips open like a page being turned */}
