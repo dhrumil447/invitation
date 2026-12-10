@@ -24,8 +24,8 @@ export const weddingConfig = {
   longitude: 72.8541,
 
   // Host Family Names
-  familyNamesGroom: 'Smt. Sunita Devi & Shri Rajeshbhai Patel',
-  familyNamesBride: 'Smt. Meena Devi & Shri Sureshbhai Patel',
+  familyNamesGroom: 'Hinaben Chandrakant Patel',
+  familyNamesBride: 'Raxaben Hareshbhai Patel',
 
   // WhatsApp RSVP Number (country code + number, NO "+" or spaces)
   // Example: '919876543210' for +91 98765 43210
@@ -58,28 +58,22 @@ export const weddingConfig = {
   // Wedding Events Timeline
   events: [
     {
-      name: 'Mehendi & Welcome Hi-Tea',
-      date: '08 February 2027',
-      time: '11:00 AM – 3:00 PM',
-      venue: 'Champa Bagh Lawns, The Royal Rajwada Palace',
+      name: 'Mehendi',
+      date: '07 February 2027',
+      time: '11:00 AM Onwards',
+      venue: 'Davad, Gujarat 383225',
     },
     {
-      name: 'Sangeet & Royal Gala',
+      name: 'Haldi & Sangeet',
       date: '08 February 2027',
-      time: '7:30 PM Onwards',
-      venue: 'Darbar Courtyard, The Royal Rajwada Palace',
-    },
-    {
-      name: 'Haldi Ceremony',
-      date: '09 February 2027',
-      time: '9:30 AM – 12:00 PM',
-      venue: 'Poolside Pavilion, The Royal Rajwada Palace',
+      time: '10:00 AM Onwards',
+      venue: 'Davad, Gujarat 383225',
     },
     {
       name: 'Baraat & Shubh Vivah',
       date: '09 February 2027',
       time: '7:00 PM Onwards',
-      venue: 'Grand Mandap, The Royal Rajwada Palace',
+      venue: 'Davad, Gujarat 383225',
     },
   ],
 };
