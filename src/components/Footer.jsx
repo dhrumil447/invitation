@@ -81,6 +81,24 @@ export default function Footer() {
       <p className="mt-3 text-xs tracking-[0.22em] uppercase text-gold/80 font-medium">
         #{weddingConfig.groomName}Weds{weddingConfig.brideName}
       </p>
+
+      {weddingConfig.marketing?.enabled && (
+        <div className="mt-8 pt-5 border-t border-gold/20">
+          <p className="text-[11px] text-gold-pale/65 mb-2">
+            {weddingConfig.marketing.tagline}
+          </p>
+          <a
+            href={`https://wa.me/${weddingConfig.marketing.whatsappNumber}?text=${encodeURIComponent(
+              weddingConfig.marketing.prefillMessage
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full royal-card border border-gold/40 text-xs text-gold-light hover:border-gold transition"
+          >
+            <span>Crafted by {weddingConfig.marketing.brandName} &bull; Order on WhatsApp</span>
+          </a>
+        </div>
+      )}
     </motion.footer>
   );
 }

@@ -10,6 +10,7 @@ import Actions from './components/Actions';
 import Footer from './components/Footer';
 import Particles from './components/Particles';
 import MusicToggle from './components/MusicToggle';
+import MarketingBar from './components/MarketingBar';
 import { MandalaBackground, OrnamentalFrame } from './components/RoyalDecor';
 
 export default function App() {
@@ -80,6 +81,7 @@ export default function App() {
         <OrnamentalFrame />
 
         <main className="w-full max-w-[430px] min-h-[100dvh] px-2 py-4 relative z-10">
+          <MarketingBar />
           <Hero />
           <CoupleSection />
           <Countdown />

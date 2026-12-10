@@ -55,6 +55,16 @@ export const weddingConfig = {
     },
   },
 
+  // Marketing / Agency Branding (shown as a sleek top bar & footer CTA)
+  marketing: {
+    enabled: true,
+    brandName: 'Cobrother Tech',
+    tagline: 'Want a luxury 3D wedding invitation like this?',
+    whatsappNumber: '919512721508', // Your business WhatsApp (country code + number, no +)
+    prefillMessage:
+      'Hi Cobrother Tech! I saw the Meet & Happy royal wedding invitation and want to get a custom digital invitation made.',
+  },
+
   // Wedding Events Timeline
   events: [
     {
