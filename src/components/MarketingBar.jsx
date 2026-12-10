@@ -1,10 +1,9 @@
 import { motion, useReducedMotion, useScroll } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 import { weddingConfig } from '../config';
 
 /**
- * Top scroll-progress bar + sleek clickable marketing/agency banner
- * that links directly to WhatsApp for lead generation.
+ * Top 2px gold scroll progress bar + continuous scrolling marquee marketing ribbon
+ * linking directly to Cobrother Tech's WhatsApp.
  */
 export default function MarketingBar() {
   const { scrollYProgress } = useScroll();
@@ -17,6 +16,10 @@ export default function MarketingBar() {
       )}`
     : null;
 
+  const ribbonText = `✦ Crafted by ${marketing?.brandName || 'Cobrother Tech'} • Want a royal digital wedding invitation like this? Chat on WhatsApp +91 ${
+    marketing?.whatsappNumber?.slice(-10) || '9512721508'
+  } ✦`;
+
   return (
     <>
       {/* 2px Gold Scroll Progress Indicator */}
@@ -28,23 +31,26 @@ export default function MarketingBar() {
         />
       )}
 
-      {/* Sleek Clickable Marketing Bar */}
+      {/* Continuous Marquee Marketing Ribbon */}
       {marketing?.enabled && (
-        <div className="w-full flex justify-center pt-1 pb-2 px-3 relative z-30">
+        <div className="w-full mb-2 relative z-30 overflow-hidden rounded-full royal-card border border-gold/35">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full max-w-[430px] rounded-full royal-card border border-gold/35 px-3.5 py-2 flex items-center justify-center gap-2 text-[11px] text-gold-pale/90 hover:border-gold transition text-center"
+            aria-label={`Chat with ${marketing.brandName} on WhatsApp`}
+            className="block py-2 text-[11px] tracking-wider uppercase text-gold-light/95 hover:text-gold-pale transition"
           >
-            <Sparkles className="w-3.5 h-3.5 text-gold shrink-0" />
-            <span className="truncate">
-              Crafted by{' '}
-              <strong className="text-gold-light font-semibold">
-                {marketing.brandName}
-              </strong>{' '}
-              &bull; Get Yours &rarr;
-            </span>
+            {prefersReduced ? (
+              <span className="block text-center px-3 truncate">
+                {ribbonText}
+              </span>
+            ) : (
+              <div className="animate-marquee whitespace-nowrap">
+                <span className="px-4">{ribbonText}</span>
+                <span className="px-4">{ribbonText}</span>
+              </div>
+            )}
           </a>
         </div>
       )}

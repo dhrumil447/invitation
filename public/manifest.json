@@ -4,8 +4,8 @@
   "description": "Royal wedding invitation for Meet & Happy on 09 February 2027.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0105",
-  "theme_color": "#2a0613",
+  "background_color": "#FAF9F6",
+  "theme_color": "#171717",
   "orientation": "portrait",
   "icons": [
     {

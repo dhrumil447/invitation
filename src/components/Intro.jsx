@@ -1,168 +1,84 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import GaneshBlessing from './GaneshBlessing';
+import { motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
+import GaneshaScene from '../three/GaneshaScene';
 import { weddingConfig } from '../config';
 
 /**
- * Royal Double-Gate Intro Screen with 3D perspective swing,
- * pulsing "M & H" gold wax seal that cracks on tap, and 3s confetti burst.
+ * Opening Scene – Royal Ganesha Welcome:
+ * - Full 3D Lord Ganesha temple entrance with diyas, pillars, petals & incense
+ * - Displays "Shree Ganeshay Namah", "With the blessings of Lord Ganesha",
+ *   couple names from weddingConfig, and "Open Wedding Invitation" CTA
+ * - Starts background music synchronously on user click
  */
-export default function Intro({ onOpen, onStartMusic }) {
+export default function Intro({ onOpen, onStartMusic, brideFirst = false }) {
   const [opening, setOpening] = useState(false);
-  const prefersReduced = useReducedMotion();
+
+  const first = brideFirst ? weddingConfig.brideName : weddingConfig.groomName;
+  const second = brideFirst ? weddingConfig.groomName : weddingConfig.brideName;
 
   const handleTap = () => {
     if (opening) return;
     setOpening(true);
-
-    // Must be called synchronously inside the tap gesture for mobile audio playback
     onStartMusic?.();
 
-    // Trigger 3-second gold dust & rose petal burst
     window.dispatchEvent(
       new CustomEvent('royal-burst', { detail: { type: 'intro' } })
     );
 
-    // Allow seal crack + 3D gate swing to play before unmounting
-    const delay = prefersReduced ? 300 : 1050;
     setTimeout(() => {
       onOpen();
-    }, delay);
+    }, 650);
   };
 
   return (
     <motion.div
-      key="intro-gate"
+      key="intro-ganesha"
       initial={{ opacity: 1 }}
+      animate={opening ? { opacity: 0, scale: 1.03 } : { opacity: 1, scale: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden min-h-[100dvh]"
-      style={{ perspective: '1200px' }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 py-6 bg-gradient-to-b from-maroon via-maroon-dark to-maroon-deep min-h-[100dvh] overflow-y-auto"
     >
-      {/* Left 3D Gate Door */}
-      <motion.div
-        initial={{ rotateY: 0 }}
-        animate={
-          opening
-            ? prefersReduced
-              ? { opacity: 0 }
-              : { rotateY: -108, opacity: 0.25 }
-            : { rotateY: 0 }
-        }
-        transition={{
-          duration: 0.95,
-          delay: opening && !prefersReduced ? 0.22 : 0,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        style={{ transformOrigin: 'left center', transformStyle: 'preserve-3d' }}
-        className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-maroon via-maroon-dark to-maroon-deep border-r border-gold/45 shadow-2xl"
-      >
-        <div className="absolute inset-3 border border-gold/25 rounded-l-xl pointer-events-none" />
-      </motion.div>
+      <div className="w-full max-w-[400px] royal-card rounded-3xl p-4 sm:p-5 text-center border border-gold/45 shadow-2xl">
+        {/* 3D Ganesha Temple Entrance */}
+        <div className="rounded-2xl overflow-hidden border border-gold/30 bg-maroon-deep/75 mb-4">
+          <GaneshaScene eager />
+        </div>
 
-      {/* Right 3D Gate Door */}
-      <motion.div
-        initial={{ rotateY: 0 }}
-        animate={
-          opening
-            ? prefersReduced
-              ? { opacity: 0 }
-              : { rotateY: 108, opacity: 0.25 }
-            : { rotateY: 0 }
-        }
-        transition={{
-          duration: 0.95,
-          delay: opening && !prefersReduced ? 0.22 : 0,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        style={{ transformOrigin: 'right center', transformStyle: 'preserve-3d' }}
-        className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-maroon via-maroon-dark to-maroon-deep border-l border-gold/45 shadow-2xl"
-      >
-        <div className="absolute inset-3 border border-gold/25 rounded-r-xl pointer-events-none" />
-      </motion.div>
-
-      {/* Center Content & Wax Seal */}
-      <motion.div
-        animate={opening ? { opacity: 0, scale: 0.94 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45, delay: opening ? 0.28 : 0 }}
-        className="relative z-10 flex flex-col items-center text-center px-6 max-w-[360px]"
-      >
-        <GaneshBlessing compact />
-
-        <p className="text-[11px] uppercase tracking-[0.3em] text-gold/85 mb-2">
-          Shubh Vivah Invitation
-        </p>
-
-        <h1 className="font-script text-4xl sm:text-5xl text-gold-gradient text-gold-shimmer leading-tight mb-5">
-          {weddingConfig.groomName} &amp; {weddingConfig.brideName}
-        </h1>
-
-        {/* Gold Wax Seal with "M & H" Monogram */}
-        <motion.button
-          type="button"
-          onClick={handleTap}
-          aria-label="Tap to open wedding invitation"
-          animate={
-            opening
-              ? { scale: 1.15, opacity: 0 }
-              : prefersReduced
-                ? undefined
-                : { scale: [1, 1.06, 1] }
-          }
-          transition={
-            opening
-              ? { duration: 0.38, ease: 'easeOut' }
-              : { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }
-          }
-          whileTap={{ scale: 0.94 }}
-          className="relative w-28 h-28 rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-pale cursor-pointer"
-          style={{
-            background:
-              'radial-gradient(circle at 35% 30%, #f3d98b 0%, #d4a84b 45%, #8b6216 100%)',
-            boxShadow:
-              '0 10px 30px rgba(0,0,0,0.6), 0 0 28px rgba(212,168,75,0.45), inset 0 2px 6px rgba(255,245,210,0.65)',
-          }}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.25 }}
         >
-          {/* Inner wax ring */}
-          <span className="absolute inset-2 rounded-full border border-maroon-deep/35 pointer-events-none" />
-          <span className="font-serif text-2xl font-bold text-maroon-deep tracking-wider select-none">
-            {weddingConfig.groomName[0]} &amp; {weddingConfig.brideName[0]}
-          </span>
+          <p className="font-script text-3xl text-gold-gradient text-gold-shimmer">
+            Shree Ganeshay Namah
+          </p>
+          <p className="font-gujarati text-xs text-gold-light/90 mt-0.5">
+            શ્રી ગણેશાય નમઃ
+          </p>
+          <p className="font-serif italic text-sm text-gold-pale/80 mt-2">
+            With the blessings of Lord Ganesha
+          </p>
 
-          {/* Animated Crack SVG on Tap */}
-          {opening && (
-            <svg
-              viewBox="0 0 100 100"
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              fill="none"
-            >
-              <motion.path
-                d="M22 18 L46 44 L38 58 L64 78 M54 24 L46 44 L72 52"
-                stroke="#2a0510"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0.9 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-              />
-            </svg>
-          )}
-        </motion.button>
+          <div className="gold-divider w-24 mx-auto my-3" />
 
-        {/* Breathing "Tap to Open" text */}
-        <motion.p
-          animate={
-            prefersReduced
-              ? undefined
-              : { opacity: [0.65, 1, 0.65], scale: [0.98, 1.03, 0.98] }
-          }
-          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="mt-6 text-xs uppercase tracking-[0.28em] text-gold-light font-medium drop-shadow-[0_0_10px_rgba(243,217,139,0.5)]"
-        >
-          Tap to Open
-        </motion.p>
-      </motion.div>
+          <h1 className="font-script text-4xl sm:text-5xl text-gold-gradient text-gold-shimmer py-1">
+            {first} &amp; {second}
+          </h1>
+
+          <motion.button
+            type="button"
+            onClick={handleTap}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.96 }}
+            className="btn-shine mt-5 w-full min-h-[50px] px-6 py-3 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-maroon-deep font-semibold text-xs uppercase tracking-wider shadow-[0_0_24px_rgba(230,194,120,0.4)] flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-pale"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Open Wedding Invitation</span>
+          </motion.button>
+        </motion.div>
+      </div>
     </motion.div>
   );
 }

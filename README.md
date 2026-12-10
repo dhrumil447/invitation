@@ -50,10 +50,18 @@ By default, the site renders clean transparent PNG fallbacks (`public/images/gan
      ```bash
      npx @gltf-transform/cli optimize input.glb output.glb --compress draco --texture-size 1024
      ```
-3. **Where to place files**:
-   - `public/models/ganesha.glb` (Lord Ganesha)
-   - `public/models/couple.glb` (or `public/models/groom.glb` & `public/models/bride.glb` with `useSplitModels: true` in `src/config.js`)
-   - Update paths or alt text anytime in `src/config.js` under `models`.
+3. **Where to place 3D `.glb` files** (every scene renders a procedural 3D fallback until you drop these in):
+   - `public/models/ganesha.glb` — Golden Lord Ganesha idol
+   - `public/models/groom.glb` — Indian groom in sherwani & safa
+   - `public/models/bride.glb` — Indian bride in Gujarati bridal lehenga
+   - `public/models/couple.glb` — Optional combined couple model
+   - `public/models/horse.glb` — Rigged white wedding horse with walking clip
+   - `public/models/dhol-player.glb` — Dhol player character
+   - `public/models/dancers.glb` — Sangeet dancers
+   - `public/models/priest.glb` — Priest for Shubh Vivah mandap
+   - `public/models/mehendi-artist.glb` — Mehendi artist
+   - `public/models/baraati.glb` — Dancing baraati characters
+   - Recommended format: `.glb` (glTF 2.0 binary), Draco-compressed, under 3 MB each, `1024px` max PBR textures, Y-up, meters scale (~1.7m character height).
 
 ## Deploy to Vercel (Free)
 

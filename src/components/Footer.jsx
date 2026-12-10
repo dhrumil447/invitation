@@ -1,104 +1,40 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { weddingConfig } from '../config';
 
-const EASE_CINEMATIC = [0.22, 1, 0.36, 1];
-
 export default function Footer() {
-  const burstFired = useRef(false);
-  const prefersReduced = useReducedMotion();
-
-  const handleFinaleEnter = () => {
-    if (burstFired.current || prefersReduced) return;
-    burstFired.current = true;
-    window.dispatchEvent(
-      new CustomEvent('royal-burst', { detail: { type: 'finale' } })
-    );
-  };
-
   return (
-    <motion.footer
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, ease: EASE_CINEMATIC }}
-      onViewportEnter={handleFinaleEnter}
-      className="pt-6 pb-16 px-5 text-center"
-    >
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
-        className="gold-divider w-32 mx-auto mb-6"
-      />
+    <footer className="bg-ink text-ivory py-20 px-5 text-center border-t border-ivory/10">
+      <div className="max-w-2xl mx-auto">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-champagne mb-4">
+          Thank You
+        </p>
 
-      {/* Two Interlocking Gold Rings */}
-      <svg
-        viewBox="0 0 84 44"
-        fill="none"
-        aria-hidden="true"
-        className="w-16 h-9 mx-auto mb-4 text-gold-light"
-      >
-        <motion.circle
-          cx="30"
-          cy="22"
-          r="14"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: EASE_CINEMATIC }}
-        />
-        <motion.circle
-          cx="54"
-          cy="22"
-          r="14"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: EASE_CINEMATIC }}
-        />
-      </svg>
+        <p className="font-serif italic text-xl sm:text-2xl text-ivory/80 max-w-md mx-auto mb-8">
+          We look forward to celebrating this unforgettable chapter with you.
+        </p>
 
-      <p className="font-serif italic text-base text-gold-pale/85 max-w-xs mx-auto mb-4">
-        We look forward to celebrating this day with you
-      </p>
+        <h4 className="font-serif text-4xl sm:text-5xl tracking-[0.1em] uppercase text-ivory">
+          {weddingConfig.groomName} &amp; {weddingConfig.brideName}
+        </h4>
 
-      <motion.p
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.85, delay: 0.15, ease: EASE_CINEMATIC }}
-        className="font-script text-4xl text-gold-gradient text-gold-shimmer py-1 drop-shadow-[0_0_16px_rgba(243,217,139,0.35)]"
-      >
-        {weddingConfig.groomName} &amp; {weddingConfig.brideName}
-      </motion.p>
+        <p className="mt-4 text-[11px] uppercase tracking-[0.26em] text-ivory/50">
+          #{weddingConfig.groomName}Weds{weddingConfig.brideName} &bull; 09.02.2027
+        </p>
 
-      <p className="mt-3 text-xs tracking-[0.22em] uppercase text-gold/80 font-medium">
-        #{weddingConfig.groomName}Weds{weddingConfig.brideName}
-      </p>
-
-      {weddingConfig.marketing?.enabled && (
-        <div className="mt-8 pt-5 border-t border-gold/20">
-          <p className="text-[11px] text-gold-pale/65 mb-2">
-            {weddingConfig.marketing.tagline}
-          </p>
-          <a
-            href={`https://wa.me/${weddingConfig.marketing.whatsappNumber}?text=${encodeURIComponent(
-              weddingConfig.marketing.prefillMessage
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full royal-card border border-gold/40 text-xs text-gold-light hover:border-gold transition"
-          >
-            <span>Crafted by {weddingConfig.marketing.brandName} &bull; Order on WhatsApp</span>
-          </a>
-        </div>
-      )}
-    </motion.footer>
+        {weddingConfig.marketing?.enabled && (
+          <div className="mt-12 pt-8 border-t border-ivory/10">
+            <a
+              href={`https://wa.me/${weddingConfig.marketing.whatsappNumber}?text=${encodeURIComponent(
+                weddingConfig.marketing.prefillMessage
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] uppercase tracking-[0.24em] text-ivory/45 hover:text-champagne transition-colors"
+            >
+              Studio Credit: {weddingConfig.marketing.brandName}
+            </a>
+          </div>
+        )}
+      </div>
+    </footer>
   );
 }

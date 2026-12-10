@@ -36,6 +36,16 @@ export const weddingConfig = {
   coupleTagline:
     'Two souls, one sacred journey — bound by love, laughter, and blessings.',
 
+  // Event Scene Images (swap with your own .jpg/.png photos in public/images/)
+  eventImages: {
+    ganesha: '/images/ganesha-art.jpg',
+    mehendi: '/images/mehendi.jpg',
+    haldi: '/images/haldi.jpg',
+    sangeet: '/images/sangeet.jpg',
+    baraat: '/images/baraat.jpg',
+    vivah: '/images/vivah.jpg',
+  },
+
   // 3D Models & Fallback Images (swap paths here without editing components)
   models: {
     ganesha: {
@@ -48,21 +58,27 @@ export const weddingConfig = {
       glb: '/models/couple.glb',
       groomGlb: '/models/groom.glb',
       brideGlb: '/models/bride.glb',
-      useSplitModels: false, // Set true to render groom.glb & bride.glb side-by-side
+      useSplitModels: true, // Uses groom.glb & bride.glb side-by-side, falls back to couple.glb
       poster: '/images/couple.png',
       fallback: '/images/couple.png',
       alt: '3D Indian wedding couple Meet and Happy in traditional attire',
     },
+    horse: '/models/horse.glb',
+    dholPlayer: '/models/dhol-player.glb',
+    dancers: '/models/dancers.glb',
+    priest: '/models/priest.glb',
+    mehendiArtist: '/models/mehendi-artist.glb',
+    baraati: '/models/baraati.glb',
   },
 
   // Marketing / Agency Branding (shown as a sleek top bar & footer CTA)
   marketing: {
     enabled: true,
-    brandName: 'Cobrother Tech',
+    brandName: 'Dhrumil Patel',
     tagline: 'Want a luxury 3D wedding invitation like this?',
     whatsappNumber: '919512721508', // Your business WhatsApp (country code + number, no +)
     prefillMessage:
-      'Hi Cobrother Tech! I saw the Meet & Happy royal wedding invitation and want to get a custom digital invitation made.',
+      'Hi Dhrumil Patel! I saw the Meet & Happy royal wedding invitation and want to get a custom digital invitation made.',
   },
 
   // Wedding Events Timeline
