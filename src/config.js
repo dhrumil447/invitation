@@ -39,11 +39,11 @@ export const weddingConfig = {
   // Event Scene Images (swap with your own .jpg/.png photos in public/images/)
   eventImages: {
     ganesha: '/images/ganesha-art.jpg',
-    mehendi: '/images/mehendi.jpg',
-    haldi: '/images/haldi.jpg',
-    sangeet: '/images/sangeet.jpg',
-    baraat: '/images/baraat.jpg',
-    vivah: '/images/vivah.jpg',
+    mehendi: '/images/mehendi.svg',
+    haldi: '/images/haldi.svg',
+    sangeet: '/images/sangeet.svg',
+    baraat: '/images/baraat.svg',
+    vivah: '/images/vivah.svg',
   },
 
   // 3D Models & Fallback Images (swap paths here without editing components)

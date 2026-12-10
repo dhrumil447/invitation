@@ -19,12 +19,10 @@ function AnimatedEventImage({ src, alt, dark = false }) {
         src={src}
         alt={alt}
         loading="lazy"
-        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
-        whileInView={
-          prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }
-        }
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1.4, ease: EASE }}
+        initial={prefersReduced ? false : { scale: 1.06 }}
+        whileInView={prefersReduced ? undefined : { scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 1.2, ease: EASE }}
         className="w-full h-full object-cover"
       />
       {/* Subtle animated champagne shimmer sweep on hover */}
