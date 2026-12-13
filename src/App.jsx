@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -15,28 +15,45 @@ export default function App() {
   const [audioError, setAudioError] = useState(false);
   const audioRef = useRef(null);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.muted = true;
+      audio.play().catch(() => {});
+    }
+
+    const enableAudioOnFirstInteraction = () => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.muted = false;
+      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    };
+    document.addEventListener('pointerdown', enableAudioOnFirstInteraction, { once: true });
+    document.addEventListener('keydown', enableAudioOnFirstInteraction, { once: true });
+
+    return () => {
+      document.removeEventListener('pointerdown', enableAudioOnFirstInteraction);
+      document.removeEventListener('keydown', enableAudioOnFirstInteraction);
+    };
+  }, []);
+
   const handleStartMusic = () => {
     const audio = audioRef.current;
-    if (audio && !audioError && !isPlaying) {
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    }
+    if (!audio || audioError) return;
+    audio.muted = false;
+    audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
   };
 
   const handleToggleMusic = () => {
     const audio = audioRef.current;
     if (!audio || audioError) return;
 
-    if (isPlaying) {
+    if (!audio.paused) {
       audio.pause();
       setIsPlaying(false);
     } else {
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+      audio.muted = false;
+      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
     }
   };
 
@@ -44,13 +61,13 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <audio
         ref={audioRef}
+        src="/song.m4a"
         loop
-        preload="none"
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
         onError={() => setAudioError(true)}
-      >
-        <source src="/music.mp3" type="audio/mpeg" />
-        <source src="/music.wav" type="audio/wav" />
-      </audio>
+      />
 
       <Navbar
         isPlaying={isPlaying}
