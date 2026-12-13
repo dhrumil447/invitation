@@ -21,7 +21,12 @@ export default function App() {
       audio.muted = false;
       audio.play()
         .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+        .catch(() => {
+          audio.muted = true;
+          audio.play()
+            .then(() => setIsPlaying(true))
+            .catch(() => setIsPlaying(false));
+        });
     }
 
     const enableAudioOnFirstInteraction = (event) => {
