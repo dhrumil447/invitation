@@ -18,15 +18,28 @@ export default function App() {
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
-      audio.muted = true;
-      audio.play().catch(() => {});
+      audio.muted = false;
+      audio.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
 
-    const enableAudioOnFirstInteraction = () => {
+    const enableAudioOnFirstInteraction = (event) => {
+      const target = event.target;
+      const musicControl = target instanceof Element
+        && target.closest('button[aria-label="Mute music"], button[aria-label="Play music"]');
+      if (musicControl) {
+        document.removeEventListener('pointerdown', enableAudioOnFirstInteraction);
+        document.removeEventListener('keydown', enableAudioOnFirstInteraction);
+        return;
+      }
+
       const audio = audioRef.current;
       if (!audio) return;
       audio.muted = false;
       audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      document.removeEventListener('pointerdown', enableAudioOnFirstInteraction);
+      document.removeEventListener('keydown', enableAudioOnFirstInteraction);
     };
     document.addEventListener('pointerdown', enableAudioOnFirstInteraction, { once: true });
     document.addEventListener('keydown', enableAudioOnFirstInteraction, { once: true });

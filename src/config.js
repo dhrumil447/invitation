@@ -40,8 +40,8 @@ export const weddingConfig = {
   eventImages: {
     ganesha: '/images/ganesha-art.jpg',
     mehendi: '/images/mehendi.svg',
-    haldi: '/images/haldi.svg',
-    sangeet: '/images/sangeet.svg',
+    haldi: '/images/haldi-ceremony.png',
+    sangeet: '/images/sangeet-ceremony.png',
     baraat: '/images/baraat.svg',
     vivah: '/images/vivah.svg',
   },
